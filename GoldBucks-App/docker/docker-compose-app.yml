@@ -1,0 +1,41 @@
+#version: "3"
+
+services:
+
+  #Client container
+  coreclient:
+    container_name: ${CLIENT_CONTAINER_NAME}   
+    image: ${CLIENT_IMAGE}
+    depends_on:
+      - coreserver
+
+    environment:
+      VITE_APP_ENV: ${ENV}
+      ENV: ${ENV}      
+      EXPOSE_PORT: ${CLIENT_PORT_INTERNAL}
+      VITE_API_HOST: ${API_HOST}
+      VITE_IM_WEB_HOST: ${IM_WEB_HOST}
+      VITE_TC_HOST: ${TC_HOST}
+    
+    command: ["node", "${SERVER_JS_FILE}"]
+
+    ports:
+      - "${CLIENT_PORT_EXTERNAL}:${CLIENT_PORT_INTERNAL}"
+    networks:
+      - external_network
+    restart: unless-stopped
+
+networks:
+  external_network:
+    external:
+      name: ${NETWORK_NAME}
+
+volumes:
+     
+  servervolume:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ${SERVER_VOLUME}
+

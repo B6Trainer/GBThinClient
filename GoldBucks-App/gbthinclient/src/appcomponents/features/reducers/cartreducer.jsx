@@ -1,0 +1,18 @@
+import { USER_SIGNIN_REQUEST, USER_SIGNIN_SUCCESS, USER_SIGNIN_FAIL, USER_REGISTER_REQUEST,
+         USER_REGISTER_SUCCESS, USER_REGISTER_FAIL, USER_LOGOUT, USER_UPDATE_REQUEST,
+         USER_UPDATE_SUCCESS, USER_UPDATE_FAIL } from "../constants/actionconstants";
+
+
+function addToCart (state, action)  {    
+    state.channelCartSD = action.payload;
+    state.loading = false;
+  }
+
+  function removeFromCart (state, action)  {
+    state.loading = false;
+    state.channelCartSD = {};
+}
+
+export {
+  addToCart,removeFromCart
+}

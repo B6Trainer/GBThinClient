@@ -1,0 +1,60 @@
+.carousel-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.carousel-item {
+  position: relative;
+  text-align: center;
+  color: white;
+}
+
+.carousel-image {
+  width: 100%;
+  height: 400px; /* Default height for larger screens */
+  object-fit: cover; /* Ensures image covers the container without distortion */
+}
+
+/* Text styles for carousel */
+.carousel-text {
+  position: relative;
+  bottom: 20px; /* Position text at the bottom */
+  left: 50%;
+  transform: translateX(-50%);
+  color: #72683f;
+  background-color: rgba(249, 250, 247, 0.445); /* Add semi-transparent background for readability */
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  width: 100%; /* Control the width of the text block */
+}
+
+/* Responsive styles for mobile screens */
+@media (max-width: 768px) {
+  .carousel-container {
+    padding: 0 20px;
+  }
+
+  .carousel-image {
+    height: 250px; /* Reduce image height for mobile */
+  }
+
+  .carousel-text {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel-image {
+    height: 200px; /* Further reduce image height for small mobile devices */
+  }
+
+  .carousel-text {
+    padding: 5px;
+    font-size: 12px;
+  }
+}

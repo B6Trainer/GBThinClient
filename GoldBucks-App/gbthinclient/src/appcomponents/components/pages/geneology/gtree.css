@@ -1,0 +1,48 @@
+.tree-container {
+    max-height: 500px; /* Adjust the height as needed */
+    overflow-y: auto;  /* Vertical scrolling */
+    overflow-x: hidden;  /* No horizontal scrolling since nodes are displayed vertically */
+    border: 1px solid #b41c1c; /* Optional: adds a border around the scrollable area */
+    padding: 10px;
+}
+
+.tree-level {
+    display: flex;
+    flex-direction: column; /* Stack nodes vertically */
+    align-items: left; /* Center nodes horizontally */
+    margin: 10px 0; /* Space between levels */
+    position: relative; /* Allow positioning of arrows */
+}
+
+.tree-node {
+    color: #000;
+    display: block; /* Vertical layout of nodes */
+    margin: 10px 0; /* Space between nodes */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+    width: 150px; /* Adjust the width of the node container */
+    position: relative; /* Position arrows correctly */
+    transition: background-color 0.3s; /* Smooth transition on hover */
+}
+
+/* Arrow styling between parent and child */
+.arrow-down {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #000;
+    margin: 0 auto;
+}
+
+.arrow-down-container {
+    position: relative;
+    margin-bottom: 20px; /* Space between arrow and child node */
+}
+
+/* Optionally, hover effect */
+.tree-node:hover {
+    background-color: #f1f1f1;
+}

@@ -1,0 +1,81 @@
+/* Marquee.css */
+
+/* Default (Desktop view) */
+.marquee-container {
+  position: fixed;
+  top: 0px; /* Adjust this to place below the menu in desktop view */
+  width: 90%;
+  margin: 0 auto; /* Center horizontally */
+  left: 0;
+  right: 0;
+  padding: 3px 0;
+  
+  
+  background: linear-gradient(45deg, #c19a6b67, #FFF0D1);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 6px rgba(212, 212, 212, 0.1);  
+  color: rgb(0, 0, 0);  
+
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 1000;
+  border-radius: 0 0 20px 20px; /* Curved top edges when placed at the top */
+  backdrop-filter: blur(70%) brightness(1.2); /* Blur for glossy look and saturation for vibrancy */
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3); /* Soft shadow around the container */
+}
+
+
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scroll 45s linear infinite;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+.bullet {
+  display: inline-block;
+  font-size: 16px;
+  margin: 0 50px;
+
+}
+
+.bullet::before {
+  content: '•';
+  margin-right: 5px;
+  font-size: 20px;
+  color: rgb(68, 65, 51);
+  text-shadow: 0px 0px 10px rgba(255, 221, 0, 0.829),
+               0px 0px 20px rgba(255, 221, 0, 0.815), 
+               0px 0px 30px rgba(255, 221, 0, 0.685);
+}
+
+/* Mobile View */
+@media (max-width: 768px) {
+  .marquee-container {
+      position: fixed;
+      top: 0; /* Move marquee to the top of the screen */
+      width: 100%;
+      left: 0;
+      right: 0;
+      border-radius: 0 0 20px 20px; /* Curved top edges when placed at the top */
+  }
+}
